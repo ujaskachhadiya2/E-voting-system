@@ -1,0 +1,47 @@
+# Deny direct access to .php files except through the proper channel
+<Files ~ "\.php$">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Allow access to specific PHP files
+<Files "index.php">
+    Order deny,allow
+    Allow from all
+</Files>
+
+<Files "users.php">
+    Order deny,allow
+    Allow from all
+</Files>
+
+<Files "polls.php">
+    Order deny,allow
+    Allow from all
+</Files>
+
+<Files "non_voters.php">
+    Order deny,allow
+    Allow from all
+</Files>
+
+<Files "voters.php">
+    Order deny,allow
+    Allow from all
+</Files>
+
+<Files "change_password.php">
+    Order deny,allow
+    Allow from all
+</Files>
+
+<Files "send_notifications.php">
+    Order deny,allow
+    Allow from all
+</Files>
+
+# Prevent directory listing
+Options -Indexes
+
+# Redirect to the admin index if a directory is accessed directly
+DirectoryIndex index.php 
